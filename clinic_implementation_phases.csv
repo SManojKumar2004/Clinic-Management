@@ -1,0 +1,7 @@
+Phase,Duration,Features,Deliverable
+Phase 1,2-3 weeks,"['User Authentication', 'Basic UI Setup', 'Database Schema']",Login system and basic interface
+Phase 2,3-4 weeks,"['Doctor Management', 'Patient Registration', 'Basic CRUD Operations']",Doctor and patient management
+Phase 3,4-5 weeks,"['Queue Management System', 'Real-time Updates', 'Status Tracking']",Complete queue system
+Phase 4,3-4 weeks,"['Appointment Booking', 'Scheduling Logic', 'Conflict Resolution']",Full appointment system
+Phase 5,2-3 weeks,"['Admin Dashboard', 'Reports', 'Search & Filter']",Complete admin interface
+Phase 6,2 weeks,"['Testing', 'Bug Fixes', 'Performance Optimization']",Production-ready system

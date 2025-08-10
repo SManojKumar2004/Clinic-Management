@@ -1,0 +1,11 @@
+Feature,Priority,Complexity,Est_Hours,Dependencies
+User Authentication,Critical,Medium,16,"JWT, NestJS Auth"
+Patient Queue Management,High,High,32,"Database design, Real-time updates"
+Appointment Booking,High,High,28,"Doctor management, Queue system"
+Doctor Profile Management,Medium,Medium,20,Database CRUD operations
+Queue Status Updates,High,Medium,18,Real-time notifications
+Appointment Rescheduling,Medium,Medium,14,"Booking system, Validation"
+Search & Filter Doctors,Low,Low,12,Doctor profiles
+Admin Dashboard,Medium,Medium,24,All core features
+Responsive UI Design,High,Medium,20,"Tailwind CSS, Next.js"
+Data Analytics & Reports,Low,High,30,Complete system data

@@ -1,0 +1,7 @@
+Technology,Category,Benefits,Healthcare Suitability
+NestJS,Backend Framework,"TypeScript support, Modular architecture, Built-in dependency injection","Excellent - Scalable, secure, enterprise-grade"
+Next.js,Frontend Framework,"Server-side rendering, SEO-friendly, Performance optimization","Excellent - Fast loading, responsive design"
+TypeORM,Database ORM,"Type-safe queries, Migration support, Active Record pattern","Good - Reliable data management, HIPAA-compliant options"
+MySQL,Database,"ACID compliance, Mature ecosystem, High performance","Excellent - Proven reliability, security features"
+JWT,Authentication,"Stateless, Secure token-based auth, Cross-platform","Good - Secure, but requires proper implementation"
+Tailwind CSS,Styling,"Utility-first, Responsive design, Fast development","Good - Professional UI, accessibility features"

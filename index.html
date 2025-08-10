@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Front Desk System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="clinic-logo">
+                    <div class="logo-icon">⚕</div>
+                    <h2>Clinic Management</h2>
+                </div>
+                <p class="login-subtitle">Front Desk System</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+            </form>
+            <div id="loginError" class="login-error hidden"></div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="clinic-logo">
+                    <div class="logo-icon">⚕</div>
+                    <span>Clinic Management</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span class="user-name">Welcome, <strong id="currentUser">Front Desk</strong></span>
+                    <button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-layout">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="queue">👥 Queue Management</a></li>
+                    <li><a href="#" class="nav-link" data-page="appointments">📅 Appointments</a></li>
+                    <li><a href="#" class="nav-link" data-page="doctors">👨‍⚕️ Doctors</a></li>
+                </ul>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p class="page-subtitle">Overview of today's clinic activities</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card stat-card--primary">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="activeQueuesCount">3</div>
+                                <div class="stat-label">Active Queue</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--success">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="todaysAppointmentsCount">8</div>
+                                <div class="stat-label">Today's Appointments</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--info">
+                            <div class="stat-icon">👨‍⚕️</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="availableDoctorsCount">2</div>
+                                <div class="stat-label">Available Doctors</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--warning">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="avgWaitTime">15 min</div>
+                                <div class="stat-label">Average Wait</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-section">
+                            <h3>Current Queue</h3>
+                            <div id="dashboardQueue" class="queue-preview"></div>
+                        </div>
+                        <div class="dashboard-section">
+                            <h3>Today's Appointments</h3>
+                            <div id="dashboardAppointments" class="appointments-preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue Management Page -->
+                <div id="queuePage" class="page">
+                    <div class="page-header">
+                        <h1>Queue Management</h1>
+                        <button id="addPatientBtn" class="btn btn--primary">+ Add Patient</button>
+                    </div>
+
+                    <div class="queue-stats">
+                        <div class="queue-stat">
+                            <span class="queue-stat-label">Waiting:</span>
+                            <span class="queue-stat-value" id="waitingCount">0</span>
+                        </div>
+                        <div class="queue-stat">
+                            <span class="queue-stat-label">With Doctor:</span>
+                            <span class="queue-stat-value" id="withDoctorCount">0</span>
+                        </div>
+                        <div class="queue-stat">
+                            <span class="queue-stat-label">Completed:</span>
+                            <span class="queue-stat-value" id="completedCount">0</span>
+                        </div>
+                    </div>
+
+                    <div class="queue-list">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Queue #</th>
+                                    <th>Patient Name</th>
+                                    <th>Phone</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Appointments Page -->
+                <div id="appointmentsPage" class="page">
+                    <div class="page-header">
+                        <h1>Appointment Management</h1>
+                        <button id="bookAppointmentBtn" class="btn btn--primary">+ Book Appointment</button>
+                    </div>
+
+                    <div class="appointments-filter">
+                        <select id="appointmentDateFilter" class="form-control">
+                            <option value="today">Today</option>
+                            <option value="tomorrow">Tomorrow</option>
+                            <option value="week">This Week</option>
+                            <option value="all">All</option>
+                        </select>
+                        <select id="appointmentStatusFilter" class="form-control">
+                            <option value="all">All Status</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="appointments-list">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Doctors Page -->
+                <div id="doctorsPage" class="page">
+                    <div class="page-header">
+                        <h1>Doctor Management</h1>
+                        <button id="addDoctorBtn" class="btn btn--primary">+ Add Doctor</button>
+                    </div>
+
+                    <div class="doctors-filter">
+                        <input type="text" id="doctorSearch" class="form-control" placeholder="Search doctors...">
+                        <select id="specializationFilter" class="form-control">
+                            <option value="all">All Specializations</option>
+                            <option value="General Practice">General Practice</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                        </select>
+                    </div>
+
+                    <div class="doctors-grid" id="doctorsGrid">
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div id="addPatientModal" class="modal hidden">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Walk-in Patient</h3>
+                <button class="modal-close" id="closePatientModal">×</button>
+            </div>
+            <form id="addPatientForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" name="patientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason for Visit</label>
+                    <textarea name="reason" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="cancelPatientForm">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add to Queue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div id="bookAppointmentModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <button class="modal-close" id="closeAppointmentModal">×</button>
+            </div>
+            <form id="bookAppointmentForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" name="patientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Doctor</label>
+                    <select name="doctorId" class="form-control" required>
+                        <option value="">Select a doctor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <select name="time" class="form-control" required>
+                        <option value="">Select time</option>
+                        <option value="9:00 AM">9:00 AM</option>
+                        <option value="9:30 AM">9:30 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="10:30 AM">10:30 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="11:30 AM">11:30 AM</option>
+                        <option value="2:00 PM">2:00 PM</option>
+                        <option value="2:30 PM">2:30 PM</option>
+                        <option value="3:00 PM">3:00 PM</option>
+                        <option value="3:30 PM">3:30 PM</option>
+                        <option value="4:00 PM">4:00 PM</option>
+                        <option value="4:30 PM">4:30 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason</label>
+                    <textarea name="reason" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="cancelAppointmentForm">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Book Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Doctor Modal -->
+    <div id="addDoctorModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Doctor</h3>
+                <button class="modal-close" id="closeDoctorModal">×</button>
+            </div>
+            <form id="addDoctorForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Doctor Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Specialization</label>
+                    <select name="specialization" class="form-control" required>
+                        <option value="">Select specialization</option>
+                        <option value="General Practice">General Practice</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Neurology">Neurology</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control" placeholder="Room 101" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Working Hours</label>
+                    <input type="text" name="workingHours" class="form-control" placeholder="9:00 AM - 5:00 PM" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="cancelDoctorForm">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Doctor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="toast" class="toast hidden">
+        <div id="toastMessage"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

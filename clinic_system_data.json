@@ -1,0 +1,175 @@
+{
+  "technology_stack": {
+    "backend": [
+      "NestJS",
+      "JWT Authentication",
+      "TypeORM",
+      "MySQL"
+    ],
+    "frontend": [
+      "Next.js",
+      "Tailwind CSS"
+    ],
+    "database": "MySQL",
+    "authentication": "JWT"
+  },
+  "key_features": [
+    {
+      "category": "Authentication",
+      "feature": "Login functionality",
+      "description": "Secure access for front desk staff",
+      "priority": "High"
+    },
+    {
+      "category": "Queue Management",
+      "feature": "Patient queue assignment",
+      "description": "Assign queue numbers to walk-in patients",
+      "priority": "High"
+    },
+    {
+      "category": "Queue Management",
+      "feature": "Status updates",
+      "description": "Update patient status (waiting, with doctor, completed)",
+      "priority": "High"
+    },
+    {
+      "category": "Appointment Management",
+      "feature": "View available doctors",
+      "description": "Display doctors and their available time slots",
+      "priority": "High"
+    },
+    {
+      "category": "Appointment Management",
+      "feature": "Book appointments",
+      "description": "Schedule new appointments for patients",
+      "priority": "High"
+    },
+    {
+      "category": "Appointment Management",
+      "feature": "Reschedule appointments",
+      "description": "Modify existing appointment times",
+      "priority": "Medium"
+    },
+    {
+      "category": "Appointment Management",
+      "feature": "Cancel appointments",
+      "description": "Remove appointments when necessary",
+      "priority": "Medium"
+    },
+    {
+      "category": "Doctor Management",
+      "feature": "Manage doctor profiles",
+      "description": "Add, edit, delete doctor information",
+      "priority": "Medium"
+    },
+    {
+      "category": "Doctor Management",
+      "feature": "Search doctors",
+      "description": "Filter by specialization, location, availability",
+      "priority": "Low"
+    },
+    {
+      "category": "Reporting",
+      "feature": "View all appointments",
+      "description": "Admin view of all patient and doctor appointments",
+      "priority": "Medium"
+    }
+  ],
+  "database_tables": [
+    {
+      "table": "users",
+      "fields": [
+        "id",
+        "username",
+        "password_hash",
+        "role",
+        "created_at",
+        "updated_at"
+      ],
+      "description": "Front desk staff authentication"
+    },
+    {
+      "table": "doctors",
+      "fields": [
+        "id",
+        "name",
+        "specialization",
+        "gender",
+        "location",
+        "availability",
+        "created_at"
+      ],
+      "description": "Doctor profiles and information"
+    },
+    {
+      "table": "patients",
+      "fields": [
+        "id",
+        "first_name",
+        "last_name",
+        "phone",
+        "email",
+        "created_at"
+      ],
+      "description": "Patient basic information"
+    },
+    {
+      "table": "appointments",
+      "fields": [
+        "id",
+        "patient_id",
+        "doctor_id",
+        "appointment_date",
+        "appointment_time",
+        "status",
+        "created_by"
+      ],
+      "description": "Scheduled appointments"
+    },
+    {
+      "table": "queue",
+      "fields": [
+        "id",
+        "patient_id",
+        "queue_number",
+        "status",
+        "priority",
+        "created_at",
+        "called_at"
+      ],
+      "description": "Walk-in patient queue management"
+    }
+  ],
+  "user_roles": {
+    "front_desk_staff": [
+      "Manage doctor profiles",
+      "View all appointments",
+      "Book/reschedule/cancel appointments",
+      "Manage patient queue",
+      "Search doctors",
+      "Update patient status"
+    ]
+  },
+  "system_benefits": [
+    {
+      "benefit": "Streamlined Operations",
+      "description": "Centralized management of appointments and queues"
+    },
+    {
+      "benefit": "Improved Patient Experience",
+      "description": "Reduced wait times and better organization"
+    },
+    {
+      "benefit": "Enhanced Staff Efficiency",
+      "description": "Digital tools reduce manual processes"
+    },
+    {
+      "benefit": "Real-time Tracking",
+      "description": "Live updates on patient and appointment status"
+    },
+    {
+      "benefit": "Data-Driven Insights",
+      "description": "Analytics for better resource allocation"
+    }
+  ]
+}
